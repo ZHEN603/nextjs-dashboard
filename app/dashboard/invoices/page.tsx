@@ -12,16 +12,17 @@ export const metadata: Metadata = {
   title: 'Invoices',
 };
 
-export default async function Page(props: {
-  searchParams?: Promise<{ 
+export default async function Page({
+  searchParams,
+}: {
+  searchParams?: { 
     query?: string; 
-    currentPage?: number;
-  }>;
+    currentPage?: string;   // 注意：来自 URL 的 query 参数都是 string
+  };
 }) {
-  const searchParams = await props.searchParams;
-  const query = searchParams.query || '';
-  const currentPage = Number(searchParams.currentPage) || 1;
-  const totalPages = await fetchInvoicesPages(query); // Fetch total pages based on query
+  const query = searchParams?.query ?? '';
+  const currentPage = Number(searchParams?.currentPage) || 1;
+  const totalPages = await fetchInvoicesPages(query);
 
   return (
     <div className="w-full">
